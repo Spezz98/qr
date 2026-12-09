@@ -65,7 +65,7 @@ function render(o){
  else if(o.t==='emergenza'){h=head('emergenza','In caso di emergenza',d.chi||'Emergenza','')+call(d.t1,'Chiama '+(d.c1||'il primo contatto'))+(d.t2?call(d.t2,'Chiama '+(d.c2||'il secondo contatto')).replace('class="btn"','class="btn sec"'):'')+
   `<div class="group">${rows([['Allergie',d.all],['Medicine',d.med],['Gruppo sanguigno',d.san]])}</div>`+(d.note?`<div class="note">${esc(d.note)}</div>`:'')+call('112','Numero di emergenza 112').replace('class="btn"','class="btn sec"')}
  else if(o.t==='auto'){h=head('auto','Auto',d.targa||'Auto',d.mod||'')+`<div class="group">${rows([['Assicurazione',d.ass],['Polizza',d.pol,'mono']])}</div>`+call(d.socc,'Chiama il soccorso stradale')+(d.pol?`<button class="btn sec" data-copy="${esc(d.pol)}" data-msg="Polizza copiata">Copia numero polizza</button>`:'')+(d.note?`<div class="note">${esc(d.note)}</div>`:'')}
- else {h=head('testo','Testo','','')+`<div class="note">${esc(d.txt)}</div><button class="btn" data-copy="${esc(d.txt)}" data-msg="Testo copiato"><svg viewBox="0 0 24 24">${I.copy}</svg>Copia testo</button>`}
+ else {const ft=String(d.txt||'').trim().split('\n')[0];h=head('testo','Testo',ft.length>40?ft.slice(0,40)+'…':ft,'')+`<div class="note">${esc(d.txt)}</div><button class="btn" data-copy="${esc(d.txt)}" data-msg="Testo copiato"><svg viewBox="0 0 24 24">${I.copy}</svg>Copia testo</button>`}
  $('#app').innerHTML=h+'<p class="foot">Creato con Spezz QR · i dati sono dentro il codice, non su internet</p>';
  document.title=($('h1')?.textContent||'Spezz QR')+' · Spezz QR';
 }
