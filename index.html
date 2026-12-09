@@ -35,7 +35,7 @@ h1{font-size:30px;line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balan
 </style>
 </head>
 <body>
-<div class="wrap" id="app"><div class="head"><h1>Spezz QR</h1><p class="lead">Codice non valido o incompleto.</p></div></div>
+<div class="wrap" id="app"></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
 {
@@ -70,7 +70,13 @@ function render(o){
  document.title=($('h1')?.textContent||'Spezz QR')+' · Spezz QR';
 }
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);toast(b.dataset.msg||'Copiato')}catch(err){toast('Tieni premuto sul testo per copiarlo')}});
-render(decode());addEventListener('hashchange',()=>render(decode()));
+const APPI='<svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.6"/><rect x="14" y="4" width="6" height="6" rx="1.6"/><rect x="4" y="14" width="6" height="6" rx="1.6"/><path d="M14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5z"/></svg>';
+function empty(){const bad=location.hash.length>1;
+ $('#app').innerHTML=`<div class="head"><div class="ico" style="background:linear-gradient(#48484a,#1c1c1e)">${APPI}</div><h1>${bad?'Codice non leggibile':'Ciao! Questa è Spezz QR'}</h1><p class="lead">${bad?'Il codice sembra rovinato o incompleto. Prova a inquadrarlo di nuovo, un po\' più da vicino e con più luce.':'Qui si aprono i codici QR creati con Spezz QR.'}</p></div>`+
+ (bad?'':`<div class="group"><div class="row"><span>📷</span><span>Inquadra un codice con la fotocamera del telefono</span></div><div class="row"><span>👆</span><span>Tocca il riquadro giallo che compare</span></div><div class="row"><span>✨</span><span>Qui vedrai il contenuto, con i pulsanti per copiare o chiamare</span></div></div>`)+
+ '<p class="foot">I dati stanno dentro il codice, non su internet.</p>';document.title='Spezz QR'}
+function show(){const o=decode();if(o&&o.t&&IC[o.t])render(o);else empty()}
+show();addEventListener('hashchange',show);
 }
 </script>
 </body>
